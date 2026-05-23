@@ -1,127 +1,271 @@
 import React from 'react';
 import './App.css';
 
-const App: React.FC = () => {
+function App() {
   return (
-    <div className="yahoo-app">
-      {/* Top Navigation */}
-      <header className="yahoo-header">
-        <div className="header-content">
-          <div className="logo-container">
-            <h1 className="yahoo-logo">yahoo<span className="exclamation">!</span></h1>
-          </div>
-
-          <div className="search-container">
+    <div className="linkedin-clone">
+      {/* Navigation Bar */}
+      <nav className="navbar">
+        <div className="nav-container">
+          <div className="nav-left">
+            <div className="logo">in</div>
             <div className="search-box">
-              <input type="text" placeholder="Search the web" />
-              <button className="voice-search-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
-              </button>
-              <button className="search-submit-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-              </button>
+              <span className="search-icon">🔍</span>
+              <input type="text" placeholder="Search" />
             </div>
           </div>
-
-          <nav className="header-nav">
-            <a href="#" className="nav-link active">News</a>
-            <a href="#" className="nav-link">Finance</a>
-            <a href="#" className="nav-link">Sports</a>
-            <div className="nav-link dropdown">More ⌄</div>
-          </nav>
-
-          <div className="header-actions">
-            <button className="mail-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              Mail
-            </button>
-            <button className="signin-btn">Sign in</button>
+          
+          <div className="nav-right">
+            <ul className="nav-icons">
+              <li className="active">
+                <span className="icon">🏠</span>
+                <span className="label">Home</span>
+              </li>
+              <li>
+                <span className="icon">👥</span>
+                <span className="label">My Network</span>
+              </li>
+              <li>
+                <span className="icon">💼</span>
+                <span className="label">Jobs</span>
+              </li>
+              <li>
+                <span className="icon">💬</span>
+                <span className="label">Messaging</span>
+              </li>
+              <li>
+                <span className="icon">🔔</span>
+                <span className="label">Notifications</span>
+              </li>
+              <li className="profile-menu">
+                <div className="avatar-small"></div>
+                <span className="label">Me ▾</span>
+              </li>
+            </ul>
+            <div className="nav-divider"></div>
+            <div className="business-links">
+              <div className="link-item">
+                <span className="icon">🔲</span>
+                <span className="label">For Business ▾</span>
+              </div>
+              <div className="premium-link">Try Premium for $0</div>
+            </div>
           </div>
         </div>
-      </header>
+      </nav>
 
-      {/* Main Content */}
+      {/* Main Layout */}
       <main className="main-layout">
         
-        {/* Left/Center News Feed */}
-        <div className="news-feed">
-          
-          {/* Article 1 */}
-          <article className="news-card">
-            <div className="image-wrapper video-wrapper">
-              <div className="play-button">▶</div>
+        {/* Left Sidebar */}
+        <aside className="left-sidebar">
+          {/* Identity Card */}
+          <div className="card identity-card">
+            <div className="cover-photo"></div>
+            <div className="profile-photo"></div>
+            <div className="profile-info">
+              <h2>MAGDALENA SOR...</h2>
+              <p>Registered Nurse at Anowara Group - Fully integrated textile...</p>
+              <p className="location">Dhaka, Dhaka</p>
             </div>
-            <div className="card-content">
-              <span className="category politics">Politics</span>
-              <h2 className="title">Trump's refrigerant announcement to lower grocery prices may have negative...</h2>
-              <div className="meta">
-                <span className="source-icon the-hill"></span>
-                <span className="source">The Hill</span>
-                <span className="comments">💬 781</span>
+            <div className="company-info">
+              <span className="company-logo">A</span>
+              <span>Anowara Group - Fully integrated textile company</span>
+            </div>
+            <div className="premium-promo">
+              <p>Access exclusive tools & insights</p>
+              <strong>🟧 Try Premium for $0</strong>
+            </div>
+            <div className="analytics">
+              <p>View all analytics</p>
+            </div>
+            <div className="connections">
+              <div>
+                <span>Connections</span>
+                <span className="count">0</span>
               </div>
+              <p>Grow your network</p>
             </div>
-          </article>
-
-          {/* Article 2 */}
-          <article className="news-card">
-            <div className="image-wrapper article-2-img"></div>
-            <div className="card-content">
-              <span className="category us">US</span>
-              <h2 className="title">Miami Graffiti Artist Dies After Being Struck by Train That's Reportedly Killed Over 200...</h2>
-              <div className="meta">
-                <span className="source-icon people"></span>
-                <span className="source">People</span>
-                <span className="comments">💬 279</span>
-              </div>
-            </div>
-          </article>
-
-          {/* Article 3 (Ad) */}
-          <article className="news-card">
-            <div className="image-wrapper article-3-img"></div>
-            <div className="card-content">
-              <div className="ad-header">
-                <span className="ad-badge">Ad</span>
-                <span className="category">Daily Sport X</span>
-              </div>
-              <h2 className="title">Remember Him, Better Sit Down Before You See What He Looks Like Now</h2>
-            </div>
-          </article>
-
-          {/* Article 4 */}
-          <article className="news-card">
-            <div className="image-wrapper article-4-img"></div>
-            <div className="card-content">
-              <span className="category us">US</span>
-              <h2 className="title">Ontario Police Deploy Secret Spyware That Lets Them Remotely Take Over Your Phone</h2>
-              <div className="meta">
-                <span className="source">Gizmodo</span>
-                <span className="comments">💬 112</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        {/* Right Sidebar Ad */}
-        <aside className="sidebar">
-          <div className="ad-banner">
-            <div className="ad-banner-header">
-              <span className="ad-icon">▶</span>
-              <span className="ad-close">ⓘ</span>
-            </div>
-            <div className="ad-banner-content">
-              <h3>Elastic<br/>Email</h3>
-              <h4>Email Communication Platform</h4>
-              <p><strong>Small businesses</strong> trust Elastic Email to deliver their mail. Start free, no card needed.</p>
-              <button className="ad-open-btn">Open</button>
+            <div className="saved-items">
+              <ul>
+                <li>🔖 Saved items</li>
+                <li>👥 Groups</li>
+                <li>📰 Newsletters</li>
+                <li>📅 Events</li>
+              </ul>
             </div>
           </div>
         </aside>
 
+        {/* Center Feed */}
+        <section className="center-feed">
+          
+          {/* Onboarding / Job Search Card */}
+          <div className="card promo-card">
+            <div className="promo-header">
+              <h2>Prepare for your job search</h2>
+              <div className="close-btn">✕</div>
+            </div>
+            <p className="progress">0/3 complete</p>
+            <div className="promo-banner">
+              <div className="promo-illustration"></div>
+            </div>
+            <div className="promo-content">
+              <p>Add your work experience and skills to show your strengths to recruiters</p>
+              <button className="btn-primary">Update profile</button>
+            </div>
+            <div className="carousel-dots">
+              <span className="dot active"></span>
+              <span className="dot"></span>
+              <span className="dot"></span>
+            </div>
+          </div>
+
+          {/* Create Post Box */}
+          <div className="card create-post-card">
+            <div className="post-input-area">
+              <div className="avatar-small"></div>
+              <input type="text" placeholder="Start a post" className="post-input" />
+            </div>
+            <div className="post-actions">
+              <button><span>▶️</span> Video</button>
+              <button><span>🖼️</span> Photo</button>
+              <button><span>📝</span> Write article</button>
+            </div>
+          </div>
+
+          <div className="feed-sort">
+            <hr />
+            <span>Sort by: Top ▾</span>
+          </div>
+
+          {/* Recommended Section */}
+          <div className="card recommendations-card">
+            <h2>Recommended for you</h2>
+            
+            <div className="recommendation-item">
+              <div className="rec-logo silom">S</div>
+              <div className="rec-info">
+                <h3>Siloam Training Center ✔️</h3>
+                <p>Healthcare Training Center by Siloam Hospitals Group</p>
+                <p className="social-proof">📈 People skilled in Nursing also follow these people</p>
+              </div>
+              <button className="btn-follow">+ Follow</button>
+            </div>
+
+            <div className="recommendation-item">
+              <div className="rec-logo yunus"></div>
+              <div className="rec-info">
+                <h3>Muhammad Yunus</h3>
+                <p>2006 Nobel Peace Prize Laureate & Former Chief Adviser of the Interim Government...</p>
+                <p className="social-proof">📈 People who are in the industry also follow these people</p>
+              </div>
+              <button className="btn-follow">+ Follow</button>
+            </div>
+
+             <div className="recommendation-item">
+              <div className="rec-logo jara"></div>
+              <div className="rec-info">
+                <h3>Dr Tasnim Jara ✔️</h3>
+                <p>Teacher, Physician-Entrepreneur, and Science Communicator with 12 million followers</p>
+                <p className="social-proof">📈 People who are in the industry also follow these people</p>
+              </div>
+              <button className="btn-follow">+ Follow</button>
+            </div>
+          </div>
+        </section>
+
+        {/* Right Sidebar */}
+        <aside className="right-sidebar">
+          
+          {/* Puzzles Card */}
+          <div className="card puzzles-card">
+            <h2>Today's puzzles</h2>
+            <ul className="puzzle-list">
+              <li>
+                <div className="puzzle-icon blue"></div>
+                <div className="puzzle-details">
+                  <h4>Patches #67</h4>
+                  <p>Piece it together</p>
+                </div>
+                <span className="arrow">›</span>
+              </li>
+              <li>
+                <div className="puzzle-icon orange"></div>
+                <div className="puzzle-details">
+                  <h4>Zip #432</h4>
+                  <p>Complete the path</p>
+                </div>
+                <span className="arrow">›</span>
+              </li>
+              <li>
+                <div className="puzzle-icon green"></div>
+                <div className="puzzle-details">
+                  <h4>Mini Sudoku #285</h4>
+                  <p>The classic game, made mini</p>
+                </div>
+                <span className="arrow">›</span>
+              </li>
+              <li>
+                <div className="puzzle-icon yellow"></div>
+                <div className="puzzle-details">
+                  <h4>Tango #593</h4>
+                  <p>Harmonize the grid</p>
+                </div>
+                <span className="arrow">›</span>
+              </li>
+            </ul>
+            <button className="show-more">Show more ▾</button>
+          </div>
+
+          {/* Add to feed Card */}
+          <div className="card add-to-feed-card">
+            <h2>Add to your feed</h2>
+            
+            <div className="feed-suggestion">
+              <div className="suggestion-logo job">J</div>
+              <div className="suggestion-info">
+                <h3>Job Circular</h3>
+                <p>Company • Information Services</p>
+                <button className="btn-follow-small">+ Follow</button>
+              </div>
+            </div>
+
+            <div className="feed-suggestion">
+              <div className="suggestion-logo silom">S</div>
+              <div className="suggestion-info">
+                <h3>Siloam Training Center</h3>
+                <p>Healthcare Training Center by Siloam...</p>
+                <button className="btn-follow-small">+ Follow</button>
+              </div>
+            </div>
+            
+            <button className="view-all">View all recommendations →</button>
+          </div>
+
+          {/* Ad Card */}
+          <div className="card ad-card">
+             <div className="ad-content">
+                <p className="ad-logo">LinkedIn</p>
+                <h3>Your job search powered by your network</h3>
+             </div>
+          </div>
+
+        </aside>
       </main>
+
+      {/* Floating Messaging Tab */}
+      <div className="messaging-tab">
+        <div className="avatar-micro"></div>
+        <span>Messaging</span>
+        <div className="messaging-controls">
+          <span>⋯</span>
+          <span>📝</span>
+          <span>^</span>
+        </div>
+      </div>
     </div>
   );
-};
+}
 
 export default App;
