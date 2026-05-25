@@ -1,271 +1,176 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { 
+  Search, MapPin, Sun, Cloud, CloudRain, 
+  Wind, Droplets, ThermometerSun, Sunrise, Sunset, 
+  ChevronDown, Activity, AlertCircle
+} from 'lucide-react';
 import './App.css';
 
-function App() {
+const WeatherDashboard = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isCelsius, setIsCelsius] = useState(false);
+  const [expandedDay, setExpandedDay] = useState(null);
+
+  // Helper function to handle live temperature conversions
+  const t = (fahrenheit) => {
+    if (isCelsius) return Math.round((fahrenheit - 32) * 5/9);
+    return fahrenheit;
+  };
+
+  const toggleDay = (index) => {
+    setExpandedDay(expandedDay === index ? null : index);
+  };
+
   return (
-    <div className="linkedin-clone">
-      {/* Navigation Bar */}
+    <div className="weather-dashboard fade-in">
+      
+      {/* Global Navigation Bar */}
       <nav className="navbar">
         <div className="nav-container">
-          <div className="nav-left">
-            <div className="logo">in</div>
-            <div className="search-box">
-              <span className="search-icon">🔍</span>
-              <input type="text" placeholder="Search" />
-            </div>
+          <div className="brand">
+            <Sun className="icon-sun spin-slow" />
+            <span className="brand-text">WeatherNow</span>
           </div>
           
-          <div className="nav-right">
-            <ul className="nav-icons">
-              <li className="active">
-                <span className="icon">🏠</span>
-                <span className="label">Home</span>
-              </li>
-              <li>
-                <span className="icon">👥</span>
-                <span className="label">My Network</span>
-              </li>
-              <li>
-                <span className="icon">💼</span>
-                <span className="label">Jobs</span>
-              </li>
-              <li>
-                <span className="icon">💬</span>
-                <span className="label">Messaging</span>
-              </li>
-              <li>
-                <span className="icon">🔔</span>
-                <span className="label">Notifications</span>
-              </li>
-              <li className="profile-menu">
-                <div className="avatar-small"></div>
-                <span className="label">Me ▾</span>
-              </li>
-            </ul>
-            <div className="nav-divider"></div>
-            <div className="business-links">
-              <div className="link-item">
-                <span className="icon">🔲</span>
-                <span className="label">For Business ▾</span>
-              </div>
-              <div className="premium-link">Try Premium for $0</div>
+          <div className="search-wrapper">
+            <input 
+              type="text" 
+              placeholder="Search City or Zip Code" 
+              className="search-input"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <Search className="search-icon" />
+          </div>
+
+          <div className="nav-controls">
+            <div className="unit-toggle" onClick={() => setIsCelsius(!isCelsius)}>
+              <span className={!isCelsius ? 'active-unit' : 'inactive-unit'}>°F</span>
+              <span className="divider">|</span>
+              <span className={isCelsius ? 'active-unit' : 'inactive-unit'}>°C</span>
+            </div>
+            <div className="location-btn hover-pulse">
+              <MapPin size={18} />
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Main Layout */}
-      <main className="main-layout">
+      {/* Main Content */}
+      <main className="main-content">
         
-        {/* Left Sidebar */}
-        <aside className="left-sidebar">
-          {/* Identity Card */}
-          <div className="card identity-card">
-            <div className="cover-photo"></div>
-            <div className="profile-photo"></div>
-            <div className="profile-info">
-              <h2>MAGDALENA SOR...</h2>
-              <p>Registered Nurse at Anowara Group - Fully integrated textile...</p>
-              <p className="location">Dhaka, Dhaka</p>
-            </div>
-            <div className="company-info">
-              <span className="company-logo">A</span>
-              <span>Anowara Group - Fully integrated textile company</span>
-            </div>
-            <div className="premium-promo">
-              <p>Access exclusive tools & insights</p>
-              <strong>🟧 Try Premium for $0</strong>
-            </div>
-            <div className="analytics">
-              <p>View all analytics</p>
-            </div>
-            <div className="connections">
-              <div>
-                <span>Connections</span>
-                <span className="count">0</span>
-              </div>
-              <p>Grow your network</p>
-            </div>
-            <div className="saved-items">
-              <ul>
-                <li>🔖 Saved items</li>
-                <li>👥 Groups</li>
-                <li>📰 Newsletters</li>
-                <li>📅 Events</li>
-              </ul>
-            </div>
-          </div>
-        </aside>
-
-        {/* Center Feed */}
-        <section className="center-feed">
+        {/* Left Column */}
+        <div className="left-column">
           
-          {/* Onboarding / Job Search Card */}
-          <div className="card promo-card">
-            <div className="promo-header">
-              <h2>Prepare for your job search</h2>
-              <div className="close-btn">✕</div>
-            </div>
-            <p className="progress">0/3 complete</p>
-            <div className="promo-banner">
-              <div className="promo-illustration"></div>
-            </div>
-            <div className="promo-content">
-              <p>Add your work experience and skills to show your strengths to recruiters</p>
-              <button className="btn-primary">Update profile</button>
-            </div>
-            <div className="carousel-dots">
-              <span className="dot active"></span>
-              <span className="dot"></span>
-              <span className="dot"></span>
-            </div>
-          </div>
-
-          {/* Create Post Box */}
-          <div className="card create-post-card">
-            <div className="post-input-area">
-              <div className="avatar-small"></div>
-              <input type="text" placeholder="Start a post" className="post-input" />
-            </div>
-            <div className="post-actions">
-              <button><span>▶️</span> Video</button>
-              <button><span>🖼️</span> Photo</button>
-              <button><span>📝</span> Write article</button>
-            </div>
-          </div>
-
-          <div className="feed-sort">
-            <hr />
-            <span>Sort by: Top ▾</span>
-          </div>
-
-          {/* Recommended Section */}
-          <div className="card recommendations-card">
-            <h2>Recommended for you</h2>
-            
-            <div className="recommendation-item">
-              <div className="rec-logo silom">S</div>
-              <div className="rec-info">
-                <h3>Siloam Training Center ✔️</h3>
-                <p>Healthcare Training Center by Siloam Hospitals Group</p>
-                <p className="social-proof">📈 People skilled in Nursing also follow these people</p>
-              </div>
-              <button className="btn-follow">+ Follow</button>
-            </div>
-
-            <div className="recommendation-item">
-              <div className="rec-logo yunus"></div>
-              <div className="rec-info">
-                <h3>Muhammad Yunus</h3>
-                <p>2006 Nobel Peace Prize Laureate & Former Chief Adviser of the Interim Government...</p>
-                <p className="social-proof">📈 People who are in the industry also follow these people</p>
-              </div>
-              <button className="btn-follow">+ Follow</button>
-            </div>
-
-             <div className="recommendation-item">
-              <div className="rec-logo jara"></div>
-              <div className="rec-info">
-                <h3>Dr Tasnim Jara ✔️</h3>
-                <p>Teacher, Physician-Entrepreneur, and Science Communicator with 12 million followers</p>
-                <p className="social-proof">📈 People who are in the industry also follow these people</p>
-              </div>
-              <button className="btn-follow">+ Follow</button>
-            </div>
-          </div>
-        </section>
-
-        {/* Right Sidebar */}
-        <aside className="right-sidebar">
-          
-          {/* Puzzles Card */}
-          <div className="card puzzles-card">
-            <h2>Today's puzzles</h2>
-            <ul className="puzzle-list">
-              <li>
-                <div className="puzzle-icon blue"></div>
-                <div className="puzzle-details">
-                  <h4>Patches #67</h4>
-                  <p>Piece it together</p>
+          {/* Animated Hero Card */}
+          <section className="hero-card slide-up" style={{ animationDelay: '0.1s' }}>
+            <div className="hero-content">
+              <h1 className="location-title">
+                Dinajpur, Bangladesh <MapPin size={16} className="location-icon" />
+              </h1>
+              <p className="timestamp">As of 11:45 PM BDT</p>
+              
+              <div className="weather-primary">
+                <div className="temp-info">
+                  <div className="current-temp">{t(72)}°</div>
+                  <div className="condition">Clear Skies</div>
+                  <div className="high-low">Day {t(84)}° • Night {t(68)}°</div>
                 </div>
-                <span className="arrow">›</span>
-              </li>
-              <li>
-                <div className="puzzle-icon orange"></div>
-                <div className="puzzle-details">
-                  <h4>Zip #432</h4>
-                  <p>Complete the path</p>
+                <div className="float-animation">
+                  <Sun className="hero-icon" />
                 </div>
-                <span className="arrow">›</span>
-              </li>
-              <li>
-                <div className="puzzle-icon green"></div>
-                <div className="puzzle-details">
-                  <h4>Mini Sudoku #285</h4>
-                  <p>The classic game, made mini</p>
-                </div>
-                <span className="arrow">›</span>
-              </li>
-              <li>
-                <div className="puzzle-icon yellow"></div>
-                <div className="puzzle-details">
-                  <h4>Tango #593</h4>
-                  <p>Harmonize the grid</p>
-                </div>
-                <span className="arrow">›</span>
-              </li>
-            </ul>
-            <button className="show-more">Show more ▾</button>
-          </div>
-
-          {/* Add to feed Card */}
-          <div className="card add-to-feed-card">
-            <h2>Add to your feed</h2>
-            
-            <div className="feed-suggestion">
-              <div className="suggestion-logo job">J</div>
-              <div className="suggestion-info">
-                <h3>Job Circular</h3>
-                <p>Company • Information Services</p>
-                <button className="btn-follow-small">+ Follow</button>
               </div>
             </div>
+            <div className="hero-decoration"></div>
+          </section>
 
-            <div className="feed-suggestion">
-              <div className="suggestion-logo silom">S</div>
-              <div className="suggestion-info">
-                <h3>Siloam Training Center</h3>
-                <p>Healthcare Training Center by Siloam...</p>
-                <button className="btn-follow-small">+ Follow</button>
-              </div>
+          {/* Expanded Weather Details Grid */}
+          <section className="dashboard-card slide-up" style={{ animationDelay: '0.2s' }}>
+            <div className="card-header">
+              <h2>Current Details</h2>
             </div>
-            
-            <button className="view-all">View all recommendations →</button>
-          </div>
+            <div className="details-grid">
+              
+              <div className="detail-item interactive-hover">
+                <div className="detail-label"><ThermometerSun size={18} /> Feels Like</div>
+                <div className="detail-value">{t(74)}°</div>
+                <div className="progress-bar"><div className="progress-fill" style={{ width: '70%' }}></div></div>
+              </div>
 
-          {/* Ad Card */}
-          <div className="card ad-card">
-             <div className="ad-content">
-                <p className="ad-logo">LinkedIn</p>
-                <h3>Your job search powered by your network</h3>
-             </div>
-          </div>
+              <div className="detail-item interactive-hover border-left">
+                <div className="detail-label"><Droplets size={18} /> Humidity</div>
+                <div className="detail-value">65%</div>
+                <div className="detail-sub text-blue">Dew Point: {t(60)}°</div>
+              </div>
 
-        </aside>
-      </main>
+              <div className="detail-item interactive-hover border-top">
+                <div className="detail-label"><Sun size={18} /> UV Index</div>
+                <div className="detail-value text-orange">6 of 11</div>
+                <div className="detail-sub">High - Protect skin</div>
+              </div>
 
-      {/* Floating Messaging Tab */}
-      <div className="messaging-tab">
-        <div className="avatar-micro"></div>
-        <span>Messaging</span>
-        <div className="messaging-controls">
-          <span>⋯</span>
-          <span>📝</span>
-          <span>^</span>
+              <div className="detail-item interactive-hover border-top border-left">
+                <div className="detail-label"><Activity size={18} /> Air Quality</div>
+                <div className="detail-value text-green">42</div>
+                <div className="detail-sub">Good (AQI)</div>
+              </div>
+
+            </div>
+          </section>
         </div>
-      </div>
+
+        {/* Right Column */}
+        <div className="right-column">
+          
+          {/* Animated Radar Map Placeholder */}
+          <section className="dashboard-card slide-up" style={{ animationDelay: '0.3s' }}>
+            <div className="card-header"><h2>Live Radar</h2></div>
+            <div className="map-placeholder">
+              <div className="radar-ping"></div>
+              <button className="map-button">Open Interactive Map</button>
+            </div>
+          </section>
+
+          {/* Interactive Accordion Forecast */}
+          <section className="dashboard-card slide-up" style={{ animationDelay: '0.4s' }}>
+             <div className="card-header"><h2>10-Day Forecast</h2></div>
+             <div className="daily-list">
+               {[
+                 { day: 'Today', high: 84, low: 68, icon: <Sun size={24} color="#eab308" />, desc: 'Clear', humidity: '45%' },
+                 { day: 'Tue 26', high: 86, low: 69, icon: <Sun size={24} color="#eab308" />, desc: 'Sunny', humidity: '50%' },
+                 { day: 'Wed 27', high: 82, low: 68, icon: <CloudRain size={24} color="#3b82f6" />, desc: 'Showers', humidity: '85%' },
+                 { day: 'Thu 28', high: 80, low: 66, icon: <Cloud size={24} color="#94a3b8" />, desc: 'Cloudy', humidity: '70%' },
+               ].map((day, idx) => (
+                 <div key={idx} className={`daily-wrapper ${expandedDay === idx ? 'expanded' : ''}`}>
+                   <div className="daily-item" onClick={() => toggleDay(idx)}>
+                     <div className="daily-day">{day.day}</div>
+                     <div className="daily-condition">
+                       {day.icon} <span>{day.desc}</span>
+                     </div>
+                     <div className="daily-temps">
+                       <span className="high">{t(day.high)}°</span>
+                       <span className="low">{t(day.low)}°</span>
+                     </div>
+                     <ChevronDown size={16} className={`chevron ${expandedDay === idx ? 'rotate' : ''}`} />
+                   </div>
+                   
+                   {/* Expandable Details Section */}
+                   <div className="daily-details">
+                     <div className="detail-row">
+                       <span><Droplets size={14}/> Humidity: {day.humidity}</span>
+                       <span><Wind size={14}/> Wind: 10 mph</span>
+                     </div>
+                     <p className="detail-desc">Expect {day.desc.toLowerCase()} conditions throughout the day with highs near {t(day.high)}°.</p>
+                   </div>
+                 </div>
+               ))}
+             </div>
+          </section>
+
+        </div>
+      </main>
     </div>
   );
-}
+};
 
-export default App;
+export default WeatherDashboard;
